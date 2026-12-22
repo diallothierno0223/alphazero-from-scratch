@@ -1,5 +1,5 @@
-from morpion_rl.games.base import Base
-from morpion_rl.mcts.node import Node
+from game_rl.games.base import Base
+from game_rl.mcts.node import Node
 
 import numpy as np
 

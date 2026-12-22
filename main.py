@@ -3,13 +3,13 @@ from pathlib import Path
 
 import torch
 
-from morpion_rl.games.morpion import Morpion
-from morpion_rl.mcts.mcts import MCTS
-from morpion_rl.models.model import PolicyValueNet
-from morpion_rl.training.self_play import self_play
-from morpion_rl.training.trainer import train
-from morpion_rl.training.evaluate import evaluate_vs_random, evaluate_vs_minimax
-from morpion_rl.training.checkpoint import save_checkpoint, load_checkpoint
+from game_rl.games.morpion import Morpion
+from game_rl.mcts.mcts import MCTS
+from game_rl.models.model import PolicyValueNet
+from game_rl.training.self_play import self_play
+from game_rl.training.trainer import train
+from game_rl.training.evaluate import evaluate_vs_random, evaluate_vs_minimax
+from game_rl.training.checkpoint import save_checkpoint, load_checkpoint
 
 CKPT_DIR = Path(__file__).resolve().parent / "checkpoints"
 

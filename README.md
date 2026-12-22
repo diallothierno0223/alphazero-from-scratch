@@ -121,7 +121,7 @@ These are the parameters of `main()` in [main.py](main.py):
 
 ```text
 ├── main.py                  # training loop
-├── src/morpion_rl/
+├── src/game_rl/
 │   ├── games/
 │   │   ├── base.py          # interface that every game implements
 │   │   └── morpion.py       # tic-tac-toe rules, encoding and symmetries

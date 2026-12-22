@@ -1,5 +1,5 @@
 import numpy as np
-from morpion_rl.games.morpion import Morpion
+from game_rl.games.morpion import Morpion
 
 
 _cache = {}

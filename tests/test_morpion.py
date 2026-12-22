@@ -1,4 +1,4 @@
-from morpion_rl.games.morpion import Morpion
+from game_rl.games.morpion import Morpion
 import numpy as np 
 import pytest
 

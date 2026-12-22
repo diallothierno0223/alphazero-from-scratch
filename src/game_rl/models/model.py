@@ -1,6 +1,6 @@
 from typing import Any
 
-from morpion_rl.games.base import Base
+from game_rl.games.base import Base
 import numpy as np
 
 import torch
