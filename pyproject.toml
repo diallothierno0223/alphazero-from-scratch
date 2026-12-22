@@ -1,7 +1,7 @@
 [project]
 name = "morpion-rl"
 version = "0.1.0"
-description = "Add your description here"
+description = "An AlphaZero-style agent written from scratch in Python and PyTorch. It learns to play using only the rules of the game: no human games and no hand-written strategy, just **Monte Carlo Tree Search**, a **neural network** and **self-play**."
 readme = "README.md"
 authors = [
     { name = "Thierno DIALLO", email = "thiernosaliou0223@gmail.com" }
