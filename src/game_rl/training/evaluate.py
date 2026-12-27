@@ -1,16 +1,20 @@
 import numpy as np
 from game_rl.games.morpion import Morpion
+from game_rl.games.ultimateTTT import UTTT
 
 
 _cache = {}
 
 
-def evaluate_vs_random(mcts, n_games=50, n_sims=50):
+def evaluate_vs_random(mcts, n_games=50, n_sims=50, game="UTTT"):
     """Renvoie (victoires, nuls, défaites) de l'agent contre un joueur aléatoire."""
     wins = draws = losses = 0
 
     for g in range(n_games):
-        board = Morpion()
+        if game == "MORPION" : 
+            board = Morpion()
+        else : 
+            board = UTTT()
         agent = 1 if g % 2 == 0 else -1               # l'agent alterne X et O
 
         while not board.is_end():

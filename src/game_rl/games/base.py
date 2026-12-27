@@ -20,18 +20,20 @@ class Base(ABC) :
         pass
 
     @abstractmethod
+    def get_valid_moves(self) -> np.ndarray : 
+        """mask of true false de la taille du nombre d'action"""
+        pass
+    
+    @abstractmethod
     def undo(self) -> None : 
         pass
 
     @abstractmethod
     def _compute_winner(self) -> int| None : 
         """1 for X, -1 for o, 0 for null and None for in progress"""
-
-
-    @abstractmethod
-    def get_valid_moves(self) -> np.ndarray : 
-        """mask of true false de la taille du nombre d'action"""
         pass
+
+
 
     @abstractmethod
     def encode(self) -> np.ndarray:

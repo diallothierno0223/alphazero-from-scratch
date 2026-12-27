@@ -1,13 +1,17 @@
 import numpy as np
 from game_rl.games.morpion import Morpion
+from game_rl.games.ultimateTTT import UTTT
 
 
-def self_play(mcts, n_games, n_sims, temp_moves=4, add_noise = True, alpha=1, epsilon=0.25):
+def self_play(mcts, n_games, n_sims, temp_moves=4, add_noise = True, alpha=1, epsilon=0.25, game="UTTT"):
     """Joue n_games parties contre lui-même et renvoie les exemples (état, pi, z)."""
     examples = []
 
     for _ in range(n_games):
-        board = Morpion()
+        if game == "MORPION":
+            board = Morpion()
+        else : 
+            board = UTTT()
         history = []                                  # (état, pi, joueur)
 
         while not board.is_end():

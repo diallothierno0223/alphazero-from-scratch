@@ -7,9 +7,6 @@ import torch
 from torch import nn
 
 
-# def model(board : Base) : 
-#     return np.ones(9) / 9, 0.0
-
 class PolicyValueNet(nn.Module) : 
 
     def __init__(self, input_shape : tuple, output_shape, n_filtre = 64, n_dense = 128, kernel_size = 3, stride = 1, padding = 1) -> None:
