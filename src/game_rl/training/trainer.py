@@ -4,7 +4,7 @@ import torch.nn.functional as F
 from torch.utils.data import TensorDataset, DataLoader
 
 
-def train(model, optimizer, examples, epochs=10, batch_size=64):
+def train(model, optimizer, examples, epochs=10, batch_size=256):
     """examples : liste de tuples (état encodé, pi, z)."""
     device = next(model.parameters()).device
 

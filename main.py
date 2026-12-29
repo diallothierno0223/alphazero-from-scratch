@@ -8,7 +8,7 @@ from game_rl.games.morpion import Morpion
 from game_rl.games.ultimateTTT import UTTT
 from game_rl.mcts.mcts import MCTS
 from game_rl.models.model import PolicyValueNet
-from game_rl.training.self_play import self_play
+from game_rl.training.self_play import self_play, self_play_batch
 from game_rl.training.trainer import train
 from game_rl.training.evaluate import evaluate_vs_random, evaluate_vs_minimax
 from game_rl.training.checkpoint import save_checkpoint, load_checkpoint
@@ -18,9 +18,9 @@ from game_rl.training.multiprocess import parallel_self_play
 CKPT_DIR = Path(__file__).resolve().parent / "checkpoints"
 
 
-def main(n_iterations=1, games_per_iter=1, n_sims=100, c=1.5,
+def main(n_iterations=70, games_per_iter=64, n_sims=200, c=1.5,
          add_noise=True, alpha=1.0, epsilon=0.25, max_buffer=500000,
-         eval_every=5, save_every=5, resume=None, game = "UTTT"):
+         eval_every=10, save_every=10, resume=None, game = "UTTT"):
     if game == "MORPION" : 
         ref = Morpion()  # juste pour lire les tailles
     else :  
@@ -45,16 +45,19 @@ def main(n_iterations=1, games_per_iter=1, n_sims=100, c=1.5,
         # )
         # buffer.extend(examples)
         
-        buffer.extend(self_play(mcts, games_per_iter, n_sims,
+        buffer.extend(self_play_batch(mcts, games_per_iter, n_sims,
                                 add_noise=add_noise, alpha=alpha, epsilon=epsilon, game=game))  # type: ignore
+
+        # buffer.extend(self_play(mcts, games_per_iter, n_sims,
+        #                                 add_noise=add_noise, alpha=alpha, epsilon=epsilon, game=game))  # type: ignore
         end = time.time()
         print(f"temps : {end - start}")
         
 
         print(f"\n=== Itération {it + 1} : {len(buffer)} exemples ===")
-        train(net, optimizer, buffer, epochs=3, batch_size=64)
+        train(net, optimizer, buffer, epochs=4, batch_size=64)
 
-        if (it + 1) % eval_every == 0:
+        if it % eval_every == 0:
             w, d, l = evaluate_vs_random(mcts, n_sims=n_sims, game=game)
             print(f"Contre aléatoire : {w} V / {d} N / {l} D")
 
