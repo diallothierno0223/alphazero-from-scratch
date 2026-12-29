@@ -18,7 +18,7 @@ from game_rl.training.multiprocess import parallel_self_play
 CKPT_DIR = Path(__file__).resolve().parent / "checkpoints"
 
 
-def main(n_iterations=20, games_per_iter=100, n_sims=100, c=1.5,
+def main(n_iterations=1, games_per_iter=1, n_sims=100, c=1.5,
          add_noise=True, alpha=1.0, epsilon=0.25, max_buffer=500000,
          eval_every=5, save_every=5, resume=None, game = "UTTT"):
     if game == "MORPION" : 
@@ -38,18 +38,18 @@ def main(n_iterations=20, games_per_iter=100, n_sims=100, c=1.5,
 
     for it in range(start_it, start_it + n_iterations):
         start = time.time()
-        examples = parallel_self_play(
-            net, ref, n_workers=4, games_per_iter=games_per_iter,
-            n_sims=n_sims, c=c, add_noise=add_noise, alpha=alpha,
-            epsilon=epsilon, game=game, it=it,
-        )
-        buffer.extend(examples)
+        # examples = parallel_self_play(
+        #     net, ref, n_workers=4, games_per_iter=games_per_iter,
+        #     n_sims=n_sims, c=c, add_noise=add_noise, alpha=alpha,
+        #     epsilon=epsilon, game=game, it=it,
+        # )
+        # buffer.extend(examples)
+        
+        buffer.extend(self_play(mcts, games_per_iter, n_sims,
+                                add_noise=add_noise, alpha=alpha, epsilon=epsilon, game=game))  # type: ignore
         end = time.time()
-
         print(f"temps : {end - start}")
-
-        # buffer.extend(self_play(mcts, games_per_iter, n_sims,
-        #                         add_noise=add_noise, alpha=alpha, epsilon=epsilon, game=game))  # type: ignore
+        
 
         print(f"\n=== Itération {it + 1} : {len(buffer)} exemples ===")
         train(net, optimizer, buffer, epochs=3, batch_size=64)

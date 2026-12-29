@@ -1,46 +1,19 @@
-from typing import Any
-
-from game_rl.games.base import Base
-import numpy as np
+from game_rl.models.morpionModel import MorpionPolicyValueNet
+from game_rl.models.utttModel import UTTTPolicyValueNet
 
 import torch
 from torch import nn
+import numpy as np
 
 
-class PolicyValueNet(nn.Module) : 
+class PolicyValueNet(UTTTPolicyValueNet) : 
 
-    def __init__(self, input_shape : tuple, output_shape, n_filtre = 64, n_dense = 128, kernel_size = 3, stride = 1, padding = 1) -> None:
-        super().__init__()
+    def __init__(self, input_shape : tuple, output_shape) -> None:
+        super().__init__(input_shape=input_shape, output_shape=output_shape)
 
-        self.relu = nn.ReLU()
-        self.tanh = nn.Tanh()
         self.softmax = nn.Softmax(dim=-1)
 
-        self.conv = nn.Conv2d(input_shape[0], n_filtre, kernel_size, stride, padding)
-        self.flatten = nn.Flatten()
-
-        in_dense = input_shape[1] * input_shape[2] * n_filtre
-        self.dense = nn.Linear(in_dense, n_dense)
-
-        self.pi_out = nn.Linear(n_dense, output_shape)
-        self.v_out = nn.Linear(n_dense, 1)
-
-    def forward(self, x) : 
-        x = self.conv(x)
-        x = self.flatten(x)
-
-        x = self.relu(x)
-
-        x = self.dense(x)
-        x = self.relu(x)
-
-        pi_out = self.pi_out(x)
-
-        v_out = self.v_out(x)
-        v_out = self.tanh(v_out).squeeze(-1)
-        
-
-        return pi_out, v_out
+       
 
     def predict(self, x: np.ndarray):
         device = next(self.parameters()).device
