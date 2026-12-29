@@ -23,3 +23,14 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+
+# PyTorch GPU (CUDA 13.2) : sans ça, uv prend torch sur PyPI = build CPU sous Windows
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu132" }
+torchvision = { index = "pytorch-cu132" }
